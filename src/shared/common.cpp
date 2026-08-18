@@ -144,6 +144,16 @@ bool CompareICase(std::string_view strLeft, std::string_view strRight)
                       { return left == right || std::tolower((unsigned char)left) == std::tolower((unsigned char)right); });
 }
 
+std::string_view U8ToSv(std::u8string_view str)
+{
+    return std::string_view(reinterpret_cast<const char *>(str.data()), str.length());
+}
+
+std::u8string_view SvToU8(std::string_view str)
+{
+    return std::u8string_view(reinterpret_cast<const char8_t *>(str.data()), str.length());
+}
+
 bool ParseArgument(char **argv, std::string_view command, std::string_view longCommand)
 {
     const std::string_view arg(*argv);
@@ -165,7 +175,7 @@ std::optional<fs::path> ParsePathArgument(char **&argv, std::string_view command
         if (*(argv + 1) != nullptr && **(argv + 1) != '-')
             argv++;
 
-        return reinterpret_cast<const char8_t *>(*argv);
+        return ARGV_PATH(*argv);
     }
     return std::nullopt;
 }
