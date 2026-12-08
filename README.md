@@ -80,6 +80,7 @@ No known issues yet.
 ## Changelog
 
 **Version 1.1.1 (8/7/2026)**
+* Recompiled by TheNgzeetos
 * Fixed filesystem path parsing for non-ASCII characters.
 * Minor internal code changes and build maintenance.
 
